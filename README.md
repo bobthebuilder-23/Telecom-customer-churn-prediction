@@ -366,7 +366,7 @@ The current notebook is an experimental workflow. Before using its scores as fin
 
 1. Remove the artificial `tenure += 1` operation. It changes valid data and does not solve missing values.
 2. Convert `TotalCharges` to numeric before checking and removing missing values.
-3. Use a stratified train/validation/test split so that churn proportions are preserved.
+3. Don't use a stratified train/validation/test split so that churn proportions are not messed up (sounds absurd I know, but trust me)
 4. Fit preprocessing transformations using training data only, preferably through a scikit-learn `Pipeline` and `ColumnTransformer`.
 5. Select the classification threshold on validation data or using training-set out-of-fold predictions, not on the final test set.
 6. Re-run all models on the same corrected split and preprocessing workflow before comparing their results.
